@@ -1,2 +1,11 @@
-# padaria-tem-pao-68de1c
-Padaria em  — site oficial
+# Padaria Tem Pão
+
+Site gerado com dados publicos do Google Maps. Layout: Café, padaria e doceria.
+
+## Estrutura
+
+- `index.html` — pagina do site
+- `vercel.json` — config de URLs limpas (sem `.html`)
+- `assets/` — fotos publicas do Google Maps usadas no site
+
+Qualquer commit na branch `main` dispara um novo deploy na Vercel.

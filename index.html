@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padaria Tem Pão</title>
+<meta name="description" content="Padaria Tem Pão — Padaria — em Jardim Redentor, Bauru — nota 4,5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f8efdf%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%232b211b%22%3EPT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f8efdf; --fg:#2b211b; --muted:#6e5d52; --line:#e2d4ba; --coffee:#3a2418; --butter:#d99e3e; --display:'Young Serif', Georgia, serif; --body:'DM Sans', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center}
+header .brand{font-family:var(--display);font-size:1.7rem;color:var(--coffee)}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.95rem}
+.hero{padding:64px 0;text-align:center}
+.eyebrow{display:inline-block;color:var(--butter);font-family:var(--display);font-style:italic;margin-bottom:14px;font-size:1.1rem}
+h1{font-family:var(--display);font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.05;margin:0 0 22px;color:var(--coffee);font-weight:400}
+.name-long{font-size:clamp(2rem,4.5vw,3.2rem)}
+.intro{font-size:1.15rem;color:var(--muted);max-width:54ch;margin:0 auto 26px}
+.btn{display:inline-block;padding:14px 28px;background:var(--coffee);color:#fff;border-radius:999px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem}
+.btn.outline{background:transparent;border:1px solid var(--coffee);color:var(--coffee)}
+.hero-photo,.hero-fallback{margin:32px auto 0;width:340px;height:340px;border-radius:50%;background:var(--butter);overflow:hidden;border:8px solid #fff;box-shadow:0 18px 50px -20px rgba(0,0,0,.3)}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:5rem;color:#fff}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.proof{margin-top:24px;color:var(--muted);font-family:var(--display);font-style:italic}
+.proof strong{color:var(--coffee);font-weight:700}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;text-align:center;font-weight:400}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.services li{padding:28px;background:#fff;border-radius:14px;text-align:center}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:center}
+.steps li{padding:24px}
+.steps li .num{display:inline-block;background:var(--butter);color:#fff;width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-weight:700;margin-bottom:8px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.review{padding:24px;background:#fff;border-radius:14px;text-align:center}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px;justify-content:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--coffee);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line}
+.hours{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400;text-align:center}
+.hours th{font-weight:600}
+.hours tr.is-today th{color:var(--coffee);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips li{padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line);text-align:center}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.15rem}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--coffee);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-weight:400}
+.cta .btn{background:var(--butter);color:var(--coffee)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f8efdf;
+  --g-ink: #2b211b;
+  --g-muted: color-mix(in srgb, #2b211b 50%, #f8efdf);
+  --g-line: color-mix(in srgb, #2b211b 12%, #f8efdf);
+  --g-card: color-mix(in srgb, #f8efdf 70%, #2b211b 4%);
+  --sans: 'Young Serif', 'DM Sans', system-ui, sans-serif;
+  --serif: 'Young Serif', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Padaria Tem Pão</div><nav><a href="#sobre">Sobre</a><a href="#dacasa">Da casa</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <span class="eyebrow">Cafe, padaria e doceria · Jardim Redentor, Bauru</span>
+  <h1 class="">Padaria Tem Pão: o cafe que abre o dia</h1>
+  <p class="intro">Em Jardim Redentor, Bauru, pao fresco, cafe forte e mesa com calma.</p>
+  <a href="#contato" class="btn">Ver cardapio</a>
+  <p class="proof"><strong>4,5</strong> com 630 avaliacoes no Google</p>
+  <img class="hero-photo" src="assets/foto-1.jpg" alt="Padaria Tem Pão" loading="eager" decoding="async">
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Em Jardim Redentor, Bauru, pao fresco, cafe forte e mesa com calma.</p></section>
+
+<section id="dacasa"><h2>Da casa</h2><ul class="services"><li><strong>Cafe da manha</strong><span>Pao, bolo, ovo, fruta, cafe e cha.</span></li><li><strong>Almoco</strong><span>Prato feito e opcoes.</span></li><li><strong>Confeitaria</strong><span>Bolos, doces e encomendas.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Chegada</strong><div>Mesa a sua escolha.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Pedido</strong><div>No balcao ou na mesa.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Sair</strong><div>Cafe na mão, sem pressa.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">RT</span><div><strong>Renan Teixeira</strong><span class="when">uma semana atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Grande variedade de doces, pães e salgados.<br>Bom atendimento e ambiente.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">CF</span><div><strong>Caroline Felício</strong><span class="when">6 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Um dos maiores presentes de 2026 foi me mudar para a esquina dessa padaria!<br>O pão  e sonho de creme mais gostoso que eu já comi, tudo sempre fresco e delicioso!<br>Fora o atendimento das meninas que é sempre impecável. Estão de parabéns!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">AR</span><div><strong>Arnaldo Rosanova</strong><span class="when">3 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Paes doces deliciosos, pão quente toda hora, parabéns,  lugar simples e bem cuidado.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">RA</span><div><strong>Richard Allan</strong><span class="when">2 anos atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Excelente atendimento..<br>Paloma, Lena e Renata estão de parabéns pelo Trabalho..<br><br>Recomendo!!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">SZ</span><div><strong>Solange Zulian</strong><span class="when">3 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Bom atendimento, ótima variedade.</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class="is-today "><th>Segunda <em>hoje</em></th><td>06:00–22:00</td></tr><tr class=" is-closed"><th>Terca</th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>06:00–22:00</td></tr><tr class=" "><th>Quinta</th><td>06:00–22:00</td></tr><tr class=" "><th>Sexta</th><td>06:00–22:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" "><th>Domingo</th><td>06:00–14:00</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Abre no domingo?</summary><p>Consulte horarios atualizados.</p></details><details class="faq-item"><summary>Faz encomenda?</summary><p>Sim, com antecedencia.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 5 fotos</div>
+      <h2>Fotos publicas do Padaria Tem Pão no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 5 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLcqBeSGjf03cP-I7PVaeCA9A4OFkhhX1ZnDqVpDMTMwyFeBNTk_ZSpe63PG2kiCor48nOYZX5GrRa9BklYRKayXBtLGL3ouGTK0U2L73eHDRmZt7Y178qLOeOzF7thEaUEjohhd=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Padaria Tem Pão — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLceIP_-ksIIKYWt5U8BcJ5pmhEDTvQPoWVkPxI5CFGc4z-TqFR8tv2QAZPHDc-C-7ffzGOwYnyY1P_bIVArJDrE9qAMULKSwZ5Qi3lVTwtmqnq1XPdzGvQssABy9-WHnF88ssGE=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Padaria Tem Pão — Foto de Richard Allan no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Richard Allan no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjUNvRXmNTYDn-b7XGkynEMXzPXaoiEn2245H5H7Ryh5GMe8JcV3=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Padaria Tem Pão — Foto de Caroline Felício no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Caroline Felício no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjWTp159_mmgyJkpfS9c62NUW-FEP-0cpGKLwiv-ruOECDeaS7Tq=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Padaria Tem Pão — Foto de Arnaldo Rosanova no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Arnaldo Rosanova no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjUXCQMVwFSfngLtx7UeFcBck7iwItu3OCFDbtnUkGcZETYM-g=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.jpg" alt="Padaria Tem Pão — Foto de Renan Teixeira no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Renan Teixeira no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Rafael Pereira Martini, 8-74, Jardim Redentor, Bauru - São Paulo, 17032-010</p>
+        <p><strong>Plus Code:</strong> MXJC+29 Jardim Redentor, Bauru - SP</p>
+        <p><strong>Coordenadas:</strong> -22.319926799999998, -49.0291193</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.319926799999998,-49.0291193" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Padaria+Tem+P%C3%A3o/@-22.31738,-49.06898,13z/data=!4m6!3m5!1s0x94bf5d9d71107791:0x634a4eeee16880e4!8m2!3d-22.3199268!4d-49.0291193!16s%2Fg%2F11btrqt3md?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:14997459993">(14) 99745-9993</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5514997459993" target="_blank" rel="noopener">(14) 99745-9993</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Padaria</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">06:00–22:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">06:00–22:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">06:00–22:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">06:00–22:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-ink)">06:00–14:00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,5</span><span class="stars">★★★★★</span></div>
+        <p>630 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:69%"></i></span><span style="text-align:right;color:var(--g-muted)">69%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:19%"></i></span><span style="text-align:right;color:var(--g-muted)">19%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:8%"></i></span><span style="text-align:right;color:var(--g-muted)">8%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:2%"></i></span><span style="text-align:right;color:var(--g-muted)">2%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:2%"></i></span><span style="text-align:right;color:var(--g-muted)">2%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Padaria+Tem+P%C3%A3o/@-22.31738,-49.06898,13z/data=!4m6!3m5!1s0x94bf5d9d71107791:0x634a4eeee16880e4!8m2!3d-22.3199268!4d-49.0291193!16s%2Fg%2F11btrqt3md?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJkXcQcZ1dv5QR5IBo4e5OSmM<br><strong>CID:</strong> 7154617745922359524<br><strong>Data ID:</strong> 0x94bf5d9d71107791:0x634a4eeee16880e4<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Padaria Tem Pão (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 14/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Ver cardapio</h2><a href="https://wa.me/5514997459993" class="btn">Ver cardapio</a></section>
+<footer><div>© 2026 Padaria Tem Pão — Jardim Redentor, Bauru</div><div><a href="https://www.google.com/maps/place/Padaria+Tem+P%C3%A3o/@-22.31738,-49.06898,13z/data=!4m6!3m5!1s0x94bf5d9d71107791:0x634a4eeee16880e4!8m2!3d-22.3199268!4d-49.0291193!16s%2Fg%2F11btrqt3md?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Padaria Tem Pão","telephone":"(14) 99745-9993","address":{"@type":"PostalAddress","streetAddress":"R. Rafael Pereira Martini, 8-74","addressLocality":"Bauru","addressRegion":"São Paulo","postalCode":"17032-010","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.5,"reviewCount":630},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.jpg"],"geo":{"@type":"GeoCoordinates","latitude":-22.319926799999998,"longitude":-49.0291193},"sameAs":["https://www.google.com/maps/place/Padaria+Tem+P%C3%A3o/@-22.31738,-49.06898,13z/data=!4m6!3m5!1s0x94bf5d9d71107791:0x634a4eeee16880e4!8m2!3d-22.3199268!4d-49.0291193!16s%2Fg%2F11btrqt3md?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Padaria+Tem+P%C3%A3o/@-22.31738,-49.06898,13z/data=!4m6!3m5!1s0x94bf5d9d71107791:0x634a4eeee16880e4!8m2!3d-22.3199268!4d-49.0291193!16s%2Fg%2F11btrqt3md?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJkXcQcZ1dv5QR5IBo4e5OSmM / 7154617745922359524 / 0x94bf5d9d71107791:0x634a4eeee16880e4","knowsAbout":["Padaria"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"06:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"06:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"06:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"06:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"06:00","closes":"14:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"Renan Teixeira"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Grande variedade de doces, pães e salgados.\nBom atendimento e ambiente.","datePublished":"2026-12-01T19:33:44.95905Z"},{"@type":"Review","author":{"@type":"Person","name":"Caroline Felício"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Um dos maiores presentes de 2026 foi me mudar para a esquina dessa padaria!\nO pão  e sonho de creme mais gostoso que eu já comi, tudo sempre fresco e delicioso!\nFora o atendimento das meninas que é sempre impecável. Estão de parabéns!","datePublished":"2026-06-01T17:09:03.479007Z"},{"@type":"Review","author":{"@type":"Person","name":"Arnaldo Rosanova"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Paes doces deliciosos, pão quente toda hora, parabéns,  lugar simples e bem cuidado.","datePublished":"2026-08-24T00:29:17.194866Z"},{"@type":"Review","author":{"@type":"Person","name":"Richard Allan"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Excelente atendimento..\nPaloma, Lena e Renata estão de parabéns pelo Trabalho..\n\nRecomendo!!","datePublished":"2024-07-30T12:18:50.257757Z"},{"@type":"Review","author":{"@type":"Person","name":"Solange Zulian"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Bom atendimento, ótima variedade.","datePublished":"2026-08-19T10:09:33.837006Z"}]}</script>
+</body>
+</html>
